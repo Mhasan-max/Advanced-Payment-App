@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Payment System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Payment Gateway</h2>
+
+    <div class="tabs">
+        <div class="tab active" onclick="showTab('card', event)">Card</div>
+        <div class="tab" onclick="showTab('paypal', event)">PayPal</div>
+        <div class="tab" onclick="showTab('bank', event)">Bank</div>
+    </div>
+
+    <!-- CARD -->
+    <div class="form active" id="card">
+        <input type="text" placeholder="Card Holder Name">
+        <input type="text" placeholder="Card Number">
+        <input type="text" placeholder="Expiry Date (MM/YY)">
+        <input type="text" placeholder="CVV">
+        <button onclick="processPayment('Card')">Pay Now</button>
+    </div>
+
+    <!-- PAYPAL -->
+    <div class="form" id="paypal">
+        <input type="email" placeholder="PayPal Email">
+        <button onclick="processPayment('PayPal')">Pay with PayPal</button>
+    </div>
+
+    <!-- BANK -->
+    <div class="form" id="bank">
+        <input type="text" placeholder="Account Number">
+        <input type="text" placeholder="IBAN">
+        <button onclick="processPayment('Bank Transfer')">Transfer</button>
+    </div>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
